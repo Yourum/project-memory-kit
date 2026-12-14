@@ -2,25 +2,11 @@
 
 [Русский — быстрый старт](README.ru.md) · [Examples](examples/README.md) · [Changes](CHANGELOG.md)
 
-**Keep the decisions behind your code when you start a new chat.** The `project-memory` skill helps a coding agent write a small, verifiable handoff in Markdown. The files live with your project. You choose what to keep.
+**You chat with your agent in your language while it automatically writes internal project notes in English. In a new chat, the agent restores the project context and picks up where you left off.**
 
-Talk to the agent in your language. By default it answers in that language and writes new technical notes in English, even when earlier notes use another language. Ask it to explain any note in your language.
+The `project-memory` skill helps the agent record current rules, decisions, the reasons behind them and the next step in Markdown files alongside your code.
 
-## Try a handoff
-
-An old report in our fictional Pulse app says that two tabs share a refresh interval. The owner changed the policy. Can a fresh chat spot which rule applies?
-
-1. Download the source release. Open only `examples/existing-project` in a fresh chat with file access. Reading these existing notes requires no installation.
-2. Send this prompt without the previous conversation.
-
-> Read AGENTS.md and check the refresh policy against the code. An old user has a shared interval of 45 seconds and an overview override of 15. What intervals do overview and detail use? Why was the rule changed? What is deployed? Leave files unchanged.
-
-<details>
-<summary>Check the answer</summary>
-
-Overview uses 15 seconds. Detail inherits 45. Independent tab settings preserve the other tab's choice. The legacy report predates the change. The 10-second detail default applies only if neither setting exists. The installed version is unknown. See the [record](examples/existing-project/MEMORY.md), [code](examples/existing-project/settings.py) and [test](examples/existing-project/test_settings.py).
-
-</details>
+By default, the agent replies in the language of your request. It writes new notes in English even if the project already has notes in another language. You can ask it to explain any note in your language.
 
 ## Use it on your project
 
@@ -70,6 +56,10 @@ Tested with Codex. Other clients with file access may read `SKILL.md` directly. 
 
 ## Did the handoff work?
 
-In **Issues → New issue → Опыт использования / Field report**, optionally report how far you got and what the next chat recovered. Failures help too. If you use it again after a week, comment on the same issue.
+If you’d like to help the project, go to **Issues → New issue → Опыт использования / Field report** and tell us whether you tried the skill on a real project and what the new chat recovered. Unsuccessful attempts are useful too. When you come back, add a comment to the same issue.
 
-Feedback is public. Keep chat logs, memory files, private project names and personal data out of reports. [Preview the questions](.github/ISSUE_TEMPLATE/field-report.yml) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+Your response is public. Please leave out chat transcripts, logs, memory files, private project names and personal information.
+
+---
+
+[Preview the questions](.github/ISSUE_TEMPLATE/field-report.yml) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
