@@ -2,9 +2,11 @@
 
 [Русский — быстрый старт](README.ru.md) · [Examples](examples/README.md) · [Changes](CHANGELOG.md)
 
-**You chat with your agent in your language while it automatically writes internal project notes in English. In a new chat, the agent restores the project context and picks up where you left off.**
+**You chat with your agent in your language while it keeps internal project notes in English. In [our example](benchmarks/README.md), the English versions of two files used about 25% fewer tokens than the Russian versions.**
 
-The `project-memory` skill helps the agent record current rules, decisions, the reasons behind them and the next step in Markdown files alongside your code.
+**In a new chat, the agent automatically restores the project context and picks up where you left off.**
+
+The `project-memory` skill helps the agent record current rules, decisions, the reasons behind them and the next step in Markdown files alongside your code. To resume work, the agent needs access to those files and the project's instructions.
 
 By default, the agent replies in the language of your request. It writes new notes in English even if the project already has notes in another language. You can ask it to explain any note in your language.
 
@@ -48,7 +50,7 @@ python3 -I -B skills/project-memory/scripts/memory.py focus --root examples/exis
 ```
 
 - **Languages.** Replies, updates and reports follow the user's language. Internal templates support English and Russian. The skill cannot control client-generated text. See [settings](skills/project-memory/references/options.md).
-- **Tokens.** Two files in our [synthetic example](benchmarks/README.md) take 628 tokens in Russian and 466 in English. Whole-session savings remain unverified. Reading, maintenance and verification also consume tokens.
+- **Tokens.** In our [synthetic example](benchmarks/README.md), we counted `AGENTS.md` and `MEMORY.md` once each with `o200k_base`. The Russian versions totaled 628 tokens and the English versions 466, a difference of 162 tokens (25.8%). Savings across an entire task remain unmeasured.
 - **Limits.** Link checks cannot establish semantic correctness. Snapshots cover declared documents, saved settings and an optional helper. Keep separate recovery plans for code, data and other dependencies.
 - **Privacy.** No built-in telemetry. The tools run locally. The optional [usage meter](skills/project-memory/references/usage.md) reads one explicitly selected completed log. Your chosen agent and model have their own data policies and costs.
 
