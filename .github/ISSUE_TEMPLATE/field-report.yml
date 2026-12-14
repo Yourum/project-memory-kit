@@ -1,0 +1,48 @@
+name: Опыт использования / Field report
+description: Что удалось в новом чате? / What did a new chat recover?
+title: "[Field report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ответ публичный. Не указывайте имена, адреса, названия проектов, файлы, скриншоты и переписку.
+        Если уже отвечали, добавьте комментарий к предыдущей задаче. Можно ответить по-русски.
+
+        This is public. Omit identities, links, project names, files, screenshots and chat content.
+        If you already replied, update the original issue. Any language is welcome.
+  - type: dropdown
+    id: use
+    attributes:
+      label: Где вы использовали навык? / How far did you get?
+      options:
+        - "Не удалось начать / Could not start"
+        - "Только учебный пример / Demo only"
+        - "Попробовал на реальной задаче без сохранения записей / Real task, no notes saved"
+        - "Сохранил память реальной задачи / Saved notes for a real task"
+    validations:
+      required: true
+  - type: dropdown
+    id: handoff
+    attributes:
+      label: Что произошло в новом чате того же проекта? / Fresh chat in the same project
+      description: Без старой переписки. Сверьте ответ по файлам. / No earlier chat history. Check the answer against the files.
+      options:
+        - "Ещё не проверял / Not tried"
+        - "Не нашёл решение / Missed the decision"
+        - "Сработало частично или с подсказкой / Partial or needed help"
+        - "Верно восстановил решение и причину, продолжил задачу / Recovered decision and reason, continued work"
+    validations:
+      required: true
+  - type: dropdown
+    id: return
+    attributes:
+      label: Использовали ещё раз спустя 7 дней? / Used again after 7 days?
+      options:
+        - "Ещё рано / Too early"
+        - "Нет / No"
+        - "Да, для другой задачи в том же проекте / Yes, another task in the same project"
+  - type: input
+    id: detail
+    attributes:
+      label: Что помогло или помешало? / What helped or got in the way?
+      description: Одно предложение без деталей проекта. / One sentence without project details.
