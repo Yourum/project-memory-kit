@@ -1,67 +1,71 @@
 # Project Memory Kit
 
-[Русский — быстрый старт](README.ru.md) · [Examples](examples/README.md) · [Changes](CHANGELOG.md)
+[![Версия](https://img.shields.io/github/v/release/Yourum/project-memory-kit?label=version&color=2ea44f)](https://github.com/Yourum/project-memory-kit/releases/latest) [![Лицензия](https://img.shields.io/github/license/Yourum/project-memory-kit?label=license&color=blue)](LICENSE) [![Звёзды на GitHub](https://img.shields.io/github/stars/Yourum/project-memory-kit?style=flat&label=stars)](https://github.com/Yourum/project-memory-kit/stargazers) [![Проверки](https://img.shields.io/github/actions/workflow/status/Yourum/project-memory-kit/check.yml?branch=main&label=tests)](https://github.com/Yourum/project-memory-kit/actions/workflows/check.yml)
 
-**You chat with your agent in your language while it keeps internal project notes in English. In [our example](benchmarks/README.md), the English versions of two files used about 25% fewer tokens than the Russian versions.**
+[English](README.en.md) · [Установка](#подключите-навык-к-своему-проекту) · [Примеры](examples/README.md) · [Что изменилось](CHANGELOG.md)
 
-**In a new chat, the agent automatically restores the project context and picks up where you left off.**
+**Вы общаетесь с агентом по-русски, а он ведёт внутреннюю документацию на английском. В [нашем тестовом примере](benchmarks/README.md) два файла на английском заняли примерно на 25% меньше токенов, чем на русском.**
 
-The `project-memory` skill helps the agent record current rules, decisions, the reasons behind them and the next step in Markdown files alongside your code. To resume work, the agent needs access to those files and the project's instructions.
+**В новом чате агент автоматически восстанавливает контекст проекта и продолжает работу.**
 
-By default, the agent replies in the language of your request. It writes new notes in English even if the project already has notes in another language. You can ask it to explain any note in your language.
+Навык `project-memory` помогает агенту сохранять действующие правила, решения, их причины и следующий шаг в Markdown-файлах рядом с кодом. Для восстановления контекста агенту нужен доступ к этим файлам и инструкциям проекта.
 
-## Use it on your project
+По умолчанию агент отвечает на языке запроса. Даже если в проекте уже есть заметки на русском, новые внутренние записи он делает на английском. Вы можете попросить агента объяснить любую техническую запись по-русски.
 
-**Without installing.** Extract the `project-memory-0.1.0.zip` release asset into a separate folder. Give your agent the accessible path to `project-memory/SKILL.md`. In the source archive the file is [skills/project-memory/SKILL.md](skills/project-memory/SKILL.md). Start on a copy of your project.
+## Подключите навык к своему проекту
 
-> Read project-memory/SKILL.md in the extracted folder. Inspect this project's existing instructions and notes. Propose where to record the current decision, its reason, the supporting check and the next step. Leave files unchanged.
+**Без установки.** Из [релиза](https://github.com/Yourum/project-memory-kit/releases/tag/v0.1.0) скачайте `project-memory-0.1.0.zip`, распакуйте в отдельную папку и укажите агенту доступный путь к `project-memory/SKILL.md`. В полном репозитории этот файл лежит в [skills/project-memory](skills/project-memory/SKILL.md). Начните на копии своего проекта.
 
-Review the plan and authorize specific edits. If both files are new, try this.
+> Начни с файла project-memory/SKILL.md в распакованной папке. Изучи правила и заметки этого проекта. Предложи, где сохранить текущее решение, его причину, проверку и следующий шаг. Пока ничего не меняй.
 
-> Create AGENTS.md and MEMORY.md following that plan. Preserve current agreements. Distinguish proposed work from verified results. Check the links and explain your changes.
+После просмотра плана разрешите конкретные изменения. Если обеих страниц ещё нет, можно начать так.
 
-**Install for one Codex project.** On macOS or Linux, place the skill ZIP in your project root and run the following command there. It stops if the skill folder already exists. Compare any existing copy before upgrading.
+> Создай AGENTS.md и MEMORY.md по согласованному плану. Сохрани действующие договорённости, отдели планы от проверенных результатов. Проверь ссылки. Объясни, что изменилось.
+
+**Установка для одного проекта в Codex.** В macOS или Linux поместите ZIP навыка в корень нужного проекта и выполните команду оттуда. Если папка навыка уже есть, команда остановится, чтобы вы могли сравнить версии.
 
 ```sh
 mkdir -p .agents/skills && test ! -e .agents/skills/project-memory && unzip -n project-memory-0.1.0.zip -d .agents/skills
 ```
 
-Open a fresh chat and mention `$project-memory` or its file path. See [Codex skill locations](https://learn.chatgpt.com/docs/build-skills). To uninstall, remove only the added skill folder. Review or revert project notes separately using version control.
+В новом чате укажите `$project-memory` или путь к файлу навыка. [Где Codex ищет навыки](https://learn.chatgpt.com/docs/build-skills). Для удаления достаточно убрать добавленную папку навыка. Изменения в документах проекта можно отдельно просмотреть и отменить через контроль версий.
 
-## Verify the next chat
+## Как понять, что память работает
 
-After a real task, open a **new chat in the same project** without giving it the answers.
+После реальной задачи откройте **новый чат в том же проекте**. Не подсказывайте ответ.
 
-> Read AGENTS.md. Which decision applies now, why, where is it tested and what comes next? Cite the files. Do not edit them.
+> Открой AGENTS.md. Какое решение сейчас действует, почему его приняли, где оно проверяется и что делать дальше? Дай ссылки на источники. Файлы не меняй.
 
-Check each answer. If an obsolete rule resurfaces, review the links and status in the source document.
+Проверьте каждое утверждение. Если агент повторил устаревшее правило, исправьте ссылку или статус в исходном документе. Повторите проверку на собственном проекте, даже если агент справился с тестовым примером.
 
-| Record | What belongs there |
+## Что хранится и что можно проверить
+
+| Файл | Для чего он нужен |
 |---|---|
-| `AGENTS.md` | Where to start, how to communicate and what to check before finishing |
-| `MEMORY.md` | Verified state, unresolved questions and next action |
-| Decisions and checks | Owner intent, superseded rules, current evidence and tests |
+| `AGENTS.md` | Откуда начинать, как общаться и чем завершать задачу |
+| `MEMORY.md` | Что подтверждено, что осталось открытым, куда идти дальше |
+| Решения и проверки | Почему правило изменилось, какая версия действует и какой тест её проверяет |
 
-Existing projects can [keep their file layout](skills/project-memory/references/migration.md). The optional local tools require Python 3.10+ and the standard library. Run these checks in the source repository without a model.
+Существующие файлы можно оставить на своих местах. [Руководство по переносу](skills/project-memory/references/migration.md) описывает конфликты и несколько копий. Для локальных утилит нужен Python 3.10 или новее. Из корня полного репозитория можно проверить пример без обращения к модели.
 
 ```sh
 python3 -I -B skills/project-memory/scripts/memory.py check --root examples/existing-project
 python3 -I -B skills/project-memory/scripts/memory.py focus --root examples/existing-project --find R2
 ```
 
-- **Languages.** Replies, updates and reports follow the user's language. Internal templates support English and Russian. The skill cannot control client-generated text. See [settings](skills/project-memory/references/options.md).
-- **Tokens.** In our [synthetic example](benchmarks/README.md), we counted `AGENTS.md` and `MEMORY.md` once each with `o200k_base`. The Russian versions totaled 628 tokens and the English versions 466, a difference of 162 tokens (25.8%). Savings across an entire task remain unmeasured.
-- **Limits.** Link checks cannot establish semantic correctness. Snapshots cover declared documents, saved settings and an optional helper. Keep separate recovery plans for code, data and other dependencies.
-- **Privacy.** No built-in telemetry. The tools run locally. The optional [usage meter](skills/project-memory/references/usage.md) reads one explicitly selected completed log. Your chosen agent and model have their own data policies and costs.
+- **Языки.** Ответы, промежуточные сообщения и отчёты следуют языку запроса. Для внутренней документации можно выбрать английский или русский. Текст, который создаёт сам клиент, вне контроля навыка. [Настройки](skills/project-memory/references/options.md).
+- **Токены.** В [тестовом примере](benchmarks/README.md) токенизатор `o200k_base` насчитал в русских версиях `AGENTS.md` и `MEMORY.md` 628 токенов, в английских — 466. Разница в 162 токена (25,8%) относится только к однократному чтению этих двух файлов.
+- **Границы.** Утилита проверяет структуру и ссылки. Смысл решений проверяет человек или агент. Снимок включает только выбранные документы, конфигурацию и опциональную утилиту. Код, данные и другие зависимости требуют отдельного плана восстановления.
+- **Конфиденциальность.** В комплекте нет собственной телеметрии. Утилиты работают локально. [Счётчик](skills/project-memory/references/usage.md) читает только указанный завершённый журнал по запросу. У выбранного клиента и модели свои правила обработки данных и оплаты.
 
-Tested with Codex. Other clients with file access may read `SKILL.md` directly. Compatibility with those clients is unverified.
+Проверяли с Codex. Для других агентов с доступом к файлам можно явно указать путь к `SKILL.md`. Совместимость с другими клиентами пока не проверена.
 
-## Did the handoff work?
+## Получилось ли продолжить задачу?
 
-If you’d like to help the project, go to **Issues → New issue → Опыт использования / Field report** and tell us whether you tried the skill on a real project and what the new chat recovered. Unsuccessful attempts are useful too. When you come back, add a comment to the same issue.
+Если вы хотите помочь проекту, в разделе **Issues → New issue → Опыт использования / Field report** отметьте, дошли ли до реального проекта и что смог восстановить новый чат. Неудачный опыт тоже полезен. Когда вернётесь, добавьте комментарий в то же обращение.
 
-Your response is public. Please leave out chat transcripts, logs, memory files, private project names and personal information.
+Ответ публичный. Не прикладывайте переписку, журналы, файлы памяти, названия закрытых проектов и личные данные.
 
 ---
 
-[Preview the questions](.github/ISSUE_TEMPLATE/field-report.yml) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[Посмотреть вопросы](.github/ISSUE_TEMPLATE/field-report.yml) · [Как помочь](CONTRIBUTING.md) · [MIT](LICENSE)
